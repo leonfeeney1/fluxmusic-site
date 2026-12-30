@@ -23,7 +23,7 @@ document.querySelectorAll(".card").forEach(function(c){
 var phone=document.getElementById("phone");
 if(!phone)return;
 var tracks=[
- {title:"Midnight City",artist:"Nairobi Nights",album:"Neon Avenue",art:"art-1",dur:214,quality:"HI-RES",bloom:['rgba(225,29,72,.5)', 'rgba(251,146,60,.42)', 'rgba(124,58,237,.45)'],bloom:['rgba(192,38,211,.55)', 'rgba(244,114,182,.45)', 'rgba(124,58,237,.45)'],bloom:['rgba(139,92,246,.6)', 'rgba(34,211,238,.42)', 'rgba(219,39,119,.4)'],
+ {title:"Midnight City",artist:"Nairobi Nights",album:"Neon Avenue",art:"art-1",dur:214,quality:"HI-RES",bloom:['rgba(19,82,225,.5)', 'rgba(50,111,251,.42)', 'rgba(49,121,237,.45)'],bloom:['rgba(29,125,211,.55)', 'rgba(108,190,244,.45)', 'rgba(49,121,237,.45)'],bloom:['rgba(84,165,246,.6)', 'rgba(24,210,238,.42)', 'rgba(30,130,219,.4)'],
   lyrics:["we run through the midnight city lights","your name in violet on the avenue","every heartbeat syncs with the skyline","hold me closer, the night is ours"]},
  {title:"Silver Rain",artist:"Amani Waves",album:"Coastline",art:"art-2",dur:187,quality:"LOSSLESS",
   lyrics:["silver rain on a quiet coastline","you laugh and the tide turns gold","every wave is carrying us home","stay a little longer, love"]},
@@ -36,7 +36,7 @@ var tracks=[
  {title:"Emerald Tide",artist:"Sanaa Blue",album:"Lagoon",art:"art-6",dur:223,quality:"LOSSLESS",
   lyrics:["emerald tide, pull me under","your love is a quiet thunder","every breath a brand new summer","lost in you, found in wonder"]}
 ];
-var blooms=[['rgba(139,92,246,.6)', 'rgba(34,211,238,.42)', 'rgba(219,39,119,.4)'], ['rgba(2,132,199,.55)', 'rgba(34,211,238,.5)', 'rgba(99,102,241,.42)'], ['rgba(192,38,211,.55)', 'rgba(244,114,182,.45)', 'rgba(124,58,237,.45)'], ['rgba(79,70,229,.6)', 'rgba(6,182,212,.5)', 'rgba(232,121,249,.42)'], ['rgba(225,29,72,.5)', 'rgba(251,146,60,.42)', 'rgba(124,58,237,.45)'], ['rgba(13,148,136,.52)', 'rgba(45,212,191,.45)', 'rgba(99,102,241,.45)']];
+var blooms=[['rgba(84,165,246,.6)', 'rgba(24,210,238,.42)', 'rgba(30,130,219,.4)'], ['rgba(0,131,199,.55)', 'rgba(24,210,238,.5)', 'rgba(92,176,241,.42)'], ['rgba(29,125,211,.55)', 'rgba(108,190,244,.45)', 'rgba(49,121,237,.45)'], ['rgba(62,153,229,.6)', 'rgba(0,181,212,.5)', 'rgba(115,188,249,.42)'], ['rgba(19,82,225,.5)', 'rgba(50,111,251,.42)', 'rgba(49,121,237,.45)'], ['rgba(6,78,148,.52)', 'rgba(37,132,212,.45)', 'rgba(92,176,241,.45)']];
 var idx=0,pos=32,playing=false,shuffle=false,repeat=false,liked={};
 var $=function(id){return document.getElementById(id);};
 var home=$("screenHome"),player=$("screenPlayer"),island=$("island");
