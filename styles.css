@@ -609,3 +609,68 @@ h1,h2{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif!important;let
 .wave-ruler i.on{background:var(--accent)}
 .mini-player{bottom:calc(92*var(--pt))!important}
 .tabbar{z-index:15}
+
+/* ===== Glass pass + performance (Boss ask): translucent specular surfaces over
+   static navy/blue ambient; no animated blur blobs, cheaper backdrop on mobile ===== */
+body{background:
+ radial-gradient(1000px 620px at 85% -10%,rgba(46,124,246,.38),transparent 62%),
+ radial-gradient(840px 540px at -12% 26%,rgba(14,116,180,.32),transparent 60%),
+ radial-gradient(780px 500px at 58% 112%,rgba(34,211,238,.18),transparent 62%),
+ linear-gradient(180deg,#0a1e33 0%,#060d18 46%,#040b14 100%)!important;
+ background-attachment:fixed}
+.ambient{display:block!important;background:none!important;transition:none}
+.ambient i,.ambient::before,.ambient::after{display:none!important}
+.phone-halo::before{filter:none;animation:none}
+.phone{will-change:auto}
+.glass{
+ background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(147,197,253,.07) 42%,rgba(34,211,238,.05) 78%,rgba(255,255,255,.03))!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.8) brightness(1.07);
+ backdrop-filter:blur(18px) saturate(1.8) brightness(1.07);
+ border:1px solid rgba(191,219,254,.28)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 1px 0 0 rgba(255,255,255,.14),
+  inset -1px 0 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(255,255,255,.08),
+  inset 0 18px 32px -18px rgba(255,255,255,.22),0 24px 60px rgba(0,8,20,.5)!important}
+.navwrap{padding:14px 16px 0!important}
+.nav{border-radius:999px!important;max-width:1220px!important;
+ border:1px solid rgba(191,219,254,.3)!important}
+.navlink{border-radius:999px!important}
+.navlink.active{background:linear-gradient(150deg,rgba(96,165,250,.75),rgba(14,116,180,.6))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(46,124,246,.45)!important}
+.btn{border-radius:999px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px -8px rgba(0,20,50,.45),0 12px 30px rgba(0,10,28,.4)!important}
+.btn-primary{background:linear-gradient(150deg,rgba(125,211,252,.85),rgba(46,124,246,.85) 52%,rgba(8,145,178,.85))!important;
+ -webkit-backdrop-filter:blur(12px) saturate(1.7);backdrop-filter:blur(12px) saturate(1.7);
+ border:1px solid rgba(224,242,254,.5)!important}
+.btn-glass,.btn-ghost{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(147,197,253,.08))!important;
+ -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+ border:1px solid rgba(191,219,254,.36)!important;color:#f2f7fd!important}
+.btn:active{transform:scale(.97)}
+.f-visual,.banner,.footer-inner,.card,.step{border-radius:28px!important}
+.chip{border-radius:999px!important}
+/* phone glass: mini player, dock, tiles, circles get the same specular edge */
+.mini-player,.tabbar,.speed-tile,.radio-card,.glass-circle,.search-pill,.head-btn,.quality{
+ background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 55%,rgba(147,197,253,.08))!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+ border:.5px solid rgba(255,255,255,.28)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.07),0 14px 32px rgba(0,0,0,.35)!important}
+/* below-fold sections render lazily */
+.feature-row,.footer{content-visibility:auto;contain-intrinsic-size:auto 560px}
+@media(max-width:640px){
+ .glass,.mini-player,.tabbar{-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6)}
+ body{background-attachment:scroll}
+ .navwrap{padding:10px 10px 0!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .glass,.btn-glass,.btn-ghost{background:rgba(13,34,56,.92)!important}
+}
+
+/* Navbar: full width, flush to top (Boss) */
+.navwrap{padding:0!important;top:0!important}
+.nav{max-width:none!important;width:100%!important;border-radius:0!important;
+ border-left:0!important;border-right:0!important;border-top:0!important;
+ padding-left:max(16px,calc((100vw - 1220px)/2))!important;
+ padding-right:max(16px,calc((100vw - 1220px)/2))!important}
+@media(max-width:640px){.navwrap{padding:0!important}}
+
+html,body{overflow-x:clip}
+.phones{overflow:visible}
