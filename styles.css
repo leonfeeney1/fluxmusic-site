@@ -609,13 +609,3 @@ h1,h2{font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif!important;let
 .wave-ruler i.on{background:var(--accent)}
 .mini-player{bottom:calc(92*var(--pt))!important}
 .tabbar{z-index:15}
-
-/* Distinctive rebuild: studio-monitor editorial, boyish navy/blue */
-:root{--ink:#040914;--panel:#071426;--line:#1d3a5f;--blue:#0a84ff;--cyan:#22d3ee;--steel:#9fb6cc}
-body{background:linear-gradient(180deg,#040914,#061224 55%,#040914)!important}
-h1{font-size:clamp(3.2rem,8vw,7.5rem)!important;line-height:.92!important;letter-spacing:-.04em!important;text-transform:uppercase}
-h2{letter-spacing:-.03em!important}
-section,.card,.feature,.panel{border-radius:4px!important;border:1px solid var(--line)!important;box-shadow:8px 8px 0 rgba(10,132,255,.18)!important}
-.btn,a.btn,button{border-radius:3px!important;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
-nav,header{border-bottom:2px solid var(--blue)!important;backdrop-filter:blur(14px)}
-footer{border-top:2px solid var(--line)!important}
